@@ -1,0 +1,132 @@
+/* viewport-base.css — Bichig Slides
+   Copy this entire block verbatim into the <style> tag of every generated deck.
+   Do not modify. Overrides go in the preset block that follows. */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Slide container */
+.deck {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* Individual slide */
+.slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  pointer-events: none;
+}
+.slide.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* Mongolian text — core rendering rules, never override writing-mode or font-family */
+.mn {
+  font-family: 'Noto Serif Mongolian', 'Mongolian Baiti', 'Noto Sans Mongolian', serif;
+  writing-mode: vertical-lr;
+  text-orientation: mixed;
+  letter-spacing: 0.05em;
+  line-height: 1.85;
+  /* No direction:rtl, no unicode-bidi:bidi-override — these reverse char order */
+}
+
+/* Slide body: columns flow right-to-left */
+.slide-body {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-start;
+  gap: 2.5rem;
+  flex: 1;
+}
+
+/* Companion (horizontal) text column */
+.companion {
+  writing-mode: horizontal-tb;
+  flex-shrink: 0;
+  max-width: 26ch;
+  align-self: center;
+  line-height: 1.7;
+}
+
+/* Vertical divider between columns */
+.rule-v {
+  width: 1px;
+  align-self: stretch;
+  flex-shrink: 0;
+  opacity: 0.25;
+}
+
+/* Horizontal rule */
+.rule-h {
+  height: 1px;
+  opacity: 0.2;
+}
+
+/* Progress bar */
+#progress {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  transition: width 0.45s ease;
+  z-index: 100;
+}
+
+/* Slide number */
+.slide-num {
+  position: absolute;
+  bottom: 2rem;
+  right: 4rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  opacity: 0.4;
+}
+
+/* Nav buttons */
+.nav {
+  position: fixed;
+  bottom: 1.8rem;
+  left: 4rem;
+  display: flex;
+  gap: 0.5rem;
+  z-index: 100;
+}
+.nav button {
+  background: none;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  padding: 3px 9px;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  opacity: 0.35;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  color: inherit;
+  font-family: inherit;
+}
+.nav button:hover { opacity: 0.8; }
+
+/* Responsive scale-down for small screens */
+@media (max-width: 768px) {
+  .slide { padding: 2rem 2.5rem; }
+  .mn { letter-spacing: 0.03em; line-height: 1.7; }
+  .companion { max-width: 20ch; }
+  .slide-num { bottom: 1.2rem; right: 2.5rem; }
+  .nav { bottom: 1.2rem; left: 2.5rem; }
+}
