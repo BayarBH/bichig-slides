@@ -106,7 +106,7 @@ bichig-slides/
     └── extract-pptx.py   ← PPT content extractor
 ```
 
-The main `SKILL.md` is a concise map. Supporting files load on-demand only when needed — following the progressive disclosure pattern from [frontend-slides](https://github.com/zarazhangrui/frontend-slides).
+
 
 ## Requirements
 
